@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # NOTE: The Flutter sections below call bare `flutter`, so they use whichever SDK is first on
-# PATH. This project targets ~/bin/flutter (3.44.6). If a Flutter section fails with
+# PATH. This project targets ~/bin/flutter (3.50.1). If a Flutter section fails with
 # "Can't load Kernel binary: Invalid kernel binary format version", it's a stale native-assets
 # cache from a mixed-SDK run, not a code regression — see doc/flutter_test_environment.md.
 
@@ -11,7 +11,8 @@ PASSED_TESTS=()
 
 # Per-test timeout includes cold web build (60-90s) + Chrome connection (~15s) + test execution (~60s).
 # If a test exceeds this, it is counted as failed rather than hanging forever.
-TIMEOUT_SECS=90
+# cloud_source_android_test took 64-96s (Dec 2026), which flaked at 90.
+TIMEOUT_SECS=120
 
 # Prerequisites:
 #   Firebase emulators: ./bin/start_emulator.sh (nerdster)
@@ -85,6 +86,10 @@ if [ -n "$ANDROID_DEVICE" ]; then
         adb shell pm uninstall org.nerdster.app > /dev/null 2>&1 || true
 
         if [ "$test_file" = "integration_test/cloud_source_android_test.dart" ]; then
+            # Same suite as cloud_source_web_test (Chrome) above, kept on both platforms on
+            # purpose: they have broken for platform reasons at different times. If only one
+            # fails, suspect the test harness on that platform before suspecting our code.
+            # Slow (~80s) because each of its 14 passes re-creates keys and writes statements.
             # This test signals pass/fail via PASS/FAIL/ERROR strings (not flutter exit code),
             # so we use the sentinel-aware Python runner, which enforces its own timeout.
             if python3 bin/android_test_runner.py -t "$test_file" -d "$ANDROID_DEVICE" --timeout "$TIMEOUT_SECS"; then
