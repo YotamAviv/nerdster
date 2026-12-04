@@ -39,26 +39,25 @@ ContentAggregation reduceContentAggregation(
   final Set<String> censored = {};
 
   // 1. Decentralized Censorship (Proximity Wins)
-  if (enableCensorship) {
-    // Process identities in trust order (discovery order in FollowNetwork)
-    for (final IdentityKey identity in followNetwork.identities) {
-      final List<Iterable<ContentStatement>> sources = _collectSources(
-        identity,
-        delegateResolver,
-        contentResult,
-      );
+  // Computed even when censorship is disabled so the UI can mark would-be-censored content.
+  // Process identities in trust order (discovery order in FollowNetwork)
+  for (final IdentityKey identity in followNetwork.identities) {
+    final List<Iterable<ContentStatement>> sources = _collectSources(
+      identity,
+      delegateResolver,
+      contentResult,
+    );
 
-      final Iterable<ContentStatement> statements = Merger.merge(sources);
+    final Iterable<ContentStatement> statements = Merger.merge(sources);
 
-      for (final ContentStatement s
-          in statements.where((s) => s.verb == ContentVerb.rate && s.censor == true)) {
-        // If the censor statement itself is already censored (by someone more trusted obviously because
-        // this already happened; we're working from most to least trusted), then it is censored,
-        // and we ignore the censorship its trying to apply.
-        if (censored.contains(s.token)) continue;
+    for (final ContentStatement s
+        in statements.where((s) => s.verb == ContentVerb.rate && s.censor == true)) {
+      // If the censor statement itself is already censored (by someone more trusted obviously because
+      // this already happened; we're working from most to least trusted), then it is censored,
+      // and we ignore the censorship its trying to apply.
+      if (censored.contains(s.token)) continue;
 
-        censored.add(s.subjectToken);
-      }
+      censored.add(s.subjectToken);
     }
   }
 

@@ -263,8 +263,15 @@ class _ContentCardState extends State<ContentCard> with TickerProviderStateMixin
                 tags: widget.aggregation.tags.toList(),
               );
 
+          final Color? cardColor =
+              !widget.model.enableCensorship &&
+                      widget.model.aggregation.censored.contains(widget.aggregation.token.value)
+                  ? censoredColor
+                  : null;
+
           if (isSmall) {
             return Card(
+              color: cardColor,
               margin: const EdgeInsets.all(8.0),
               clipBehavior: Clip.antiAlias,
               child: Column(
@@ -436,6 +443,7 @@ class _ContentCardState extends State<ContentCard> with TickerProviderStateMixin
           return Stack(
             children: [
               Card(
+                color: cardColor,
                 margin: const EdgeInsets.all(8.0),
                 child: Padding(
                   padding: const EdgeInsets.all(12.0),

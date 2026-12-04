@@ -142,6 +142,9 @@ class StatementTile extends StatelessWidget {
     }
 
     return Container(
+      color: !model.enableCensorship && model.aggregation.isStatementCensored(s)
+          ? censoredColor
+          : null,
       padding: EdgeInsets.only(left: 16.0 + (depth * 16.0), right: 16.0, top: 4.0, bottom: 4.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

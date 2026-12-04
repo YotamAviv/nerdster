@@ -279,6 +279,12 @@ class ContentAggregation {
             myDismissStatements.map((k, v) => MapEntry(k, List<DismissStatement>.unmodifiable(v)))),
         myLiteralStatements = Map<ContentKey, List<ContentStatement>>.unmodifiable(
             myLiteralStatements.map((k, v) => MapEntry(k, List<ContentStatement>.unmodifiable(v))));
+
+  /// True if [s] is dropped when censorship is enabled.
+  bool isStatementCensored(ContentStatement s) =>
+      censored.contains(s.token) ||
+      censored.contains(s.subjectToken) ||
+      (s.other != null && censored.contains(getToken(s.other)));
 }
 
 /// A complete snapshot of the feed data, ready for display.
