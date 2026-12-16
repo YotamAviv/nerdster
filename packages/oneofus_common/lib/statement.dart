@@ -28,6 +28,9 @@ abstract class Statement {
 
   static Statement make(Jsonish j) => _type2factory[j['statement']]!.make(j);
 
+  /// False for a type from a newer app, which this one must skip.
+  static bool knows(Json json) => _type2factory.containsKey(json['statement']);
+
   static String type<T extends Statement>() => _class2type[T]!;
 
   static String typeForDomain(String domain) => _domain2type[domain]!;

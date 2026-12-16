@@ -58,6 +58,8 @@ class TrustPipeline {
         newStatementsMap = {};
         final byUrl = <String, Map<String, String?>>{};
         for (final key in keysToFetch) {
+          // TODO: This is what someone's vouch says. Check it against the key's home statement, as
+          // Hablo's card_access.js does. See S1 in hablotengo/doc/security_holes.md.
           final url = FedKey.find(key)?.endpoint['url'] as String? ?? kNativeUrl;
           byUrl.putIfAbsent(url, () => {})[key.value] = null;
         }

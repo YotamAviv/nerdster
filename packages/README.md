@@ -16,6 +16,7 @@ The `functions/` directories across the 3 projects share a common set of files. 
 **Generic utility**
 - `jsonish_util.js` — token derivation, statement ordering, JSON canonicalization
 - `verify_util.js` — signature verification
+- `home_statement.js` — what an identity server accepts as a home statement
 
 **Mid-level — statements, Firestore, HTTP**
 - `statement_fetcher.js`

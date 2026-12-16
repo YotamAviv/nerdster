@@ -70,7 +70,7 @@ abstract class DemoKey {
   static Future<String> getPrivateKeysJson() async {
     Json x = {};
     for (MapEntry e in DemoIdentityKey._name2key.entries) {
-      x[e.key] = await e.value.toJson();
+      x[e.key] = {...await e.value.toJson(), 'home': e.value.endpoint['url']};
     }
     for (MapEntry e in DemoDelegateKey._name2key.entries) {
       x[e.key] = await e.value.toJson();

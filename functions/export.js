@@ -14,6 +14,7 @@
  * checkPrevious         — verify notarization chain (requires includeId)
  * after=<ISO time>      — only return statements newer than this time
  * omit=<field>          — strip field from each statement (repeatable)
+ * home=true             — include the key's home statement (left out by default)
  * excludeTypes=<type>   — exclude statements of this type (repeatable, e.g. excludeTypes=org.nerdster.dis)
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -62,6 +63,7 @@ async function handleExport(req, res, { authHook } = {}) {
         '  checkPrevious               — verify notarization chain (requires includeId)\n' +
         '  after=<ISO time>            — only return statements newer than this time\n' +
         '  omit=<field>                — strip field from each statement (repeatable)\n' +
+        '  home=true                   — include the key\'s home statement (left out by default)\n' +
         '  excludeTypes=<type>         — exclude statements of this type (repeatable)\n\n' +
         'Example:\n' +
         '  https://export.one-of-us.net/?spec=<token>&distinct=true&omit=I&omit=signature\n\n' +

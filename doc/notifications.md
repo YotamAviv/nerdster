@@ -24,32 +24,37 @@
     *   **Type:** Conflict
     *   **Cause:** Two different issuers attempt to replace the same key with different new keys.
 
-5.  **Trust Blocked Key**
+5.  **Mutual Replacement**
+    *   **Reason:** "Replaced key $issuer claims to replace $oldKey, which replaced it"
+    *   **Type:** Conflict
+    *   **Cause:** Two keys replace each other. The one reached first wins, and the other's claim is ignored.
+
+6.  **Trust Blocked Key**
     *   **Reason:** "Attempt to trust blocked key by $issuer"
     *   **Type:** Conflict
     *   **Cause:** An issuer attempts to trust a key that has been blocked.
 
-6.  **Blocked Key Replacement**
+7.  **Blocked Key Replacement**
     *   **Reason:** "Blocked key $oldKey is being replaced by $issuer"
     *   **Type:** Notification (Info)
     *   **Cause:** An issuer attempts to replace a key that is already blocked.
 
-7.  **Distant Replacement (Constraint Ignored)**
+8.  **Distant Replacement (Constraint Ignored)**
     *   **Reason:** "Trusted key $oldKey is being replaced by $issuer (Replacement constraint ignored due to distance)"
     *   **Type:** Notification (Info)
     *   **Cause:** A replacement is found for a trusted key, but the replacement comes from a distance greater than the key's current distance (so it doesn't override the existing trust path, but is noted).
 
-8.  **Trusted Key Replacement**
+9.  **Trusted Key Replacement**
     *   **Reason:** "Trusted key $oldKey is being replaced by $issuer"
     *   **Type:** Notification (Info)
     *   **Cause:** A trusted key is being replaced by another key. This is a standard key rotation notification.
 
-9.  **Non-Canonical Trust**
+10.  **Non-Canonical Trust**
     *   **Reason:** "$issuerName trusts a non-canonical key directly (replaced by $effectiveSubject)"
     *   **Type:** Notification (Info)
     *   **Cause:** An issuer trusts a key that has been replaced by another key (canonical identity).
 
-10. **Delegate Already Claimed**
+11. **Delegate Already Claimed**
     *   **Reason:** "Delegate key $delegateKey already claimed by $existingIdentity"
     *   **Type:** Conflict
     *   **Cause:** An identity attempts to claim a delegate key that has already been claimed by another identity (which was discovered first/closer).

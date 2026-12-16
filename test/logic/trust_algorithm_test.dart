@@ -200,6 +200,35 @@ void main() {
     expect(graph.conflicts.first.reason, contains('trust blocked key'));
   });
 
+  // Alice vouches for both. Whichever she vouched for last is reached first, and wins.
+  for (final bool newLast in [true, false]) {
+    test('Two keys replace each other, ${newLast ? 'new' : 'old'} key vouched for last', () async {
+      final DemoIdentityKey alice = await DemoIdentityKey.create('alice');
+      final DemoIdentityKey bob = await DemoIdentityKey.create('bob');
+      final DemoIdentityKey bobNew = await DemoIdentityKey.create('bobNew');
+      final DemoIdentityKey bobPal = await DemoIdentityKey.create('bobPal');
+      final DemoIdentityKey bobNewPal = await DemoIdentityKey.create('bobNewPal');
+
+      await bob.trust(bobPal, moniker: 'bobPal');
+      await bobNew.trust(bobNewPal, moniker: 'bobNewPal');
+      await bobNew.replace(bob);
+      await bob.replace(bobNew);
+      final DemoIdentityKey winner = newLast ? bobNew : bob;
+      final DemoIdentityKey loser = newLast ? bob : bobNew;
+      await alice.trust(loser, moniker: 'bob');
+      await alice.trust(winner, moniker: 'bob');
+
+      final source = channelFactory.getChannel<TrustStatement>(kNativeUrl, 'statements');
+      final TrustGraph graph = await TrustPipeline(source).build(alice.id);
+
+      expect(graph.equivalent2canonical, {loser.id: winner.id});
+      expect(graph.isTrusted((newLast ? bobNewPal : bobPal).id), isTrue);
+      expect(graph.isTrusted((newLast ? bobPal : bobNewPal).id), isFalse);
+      expect(graph.conflicts.single.reason, contains('claims to replace'));
+      expect(graph.conflicts.single.issuer, loser.id);
+    });
+  }
+
   test('Replace Notification (Not Conflict)', () async {
     final DemoIdentityKey alice = await DemoIdentityKey.create('alice');
     final DemoIdentityKey bob = await DemoIdentityKey.create('bob');

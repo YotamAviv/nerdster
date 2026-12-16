@@ -25,13 +25,14 @@ async function _fetchSpec(tokens, extraParams = '', exportUrl = ONEOFUS_EXPORT_U
   return results;
 }
 
+// `distinct` leaves only the latest statement about each subject. Without it, a trust or block that
+// was later cleared is still there, and nothing that reads these looks for the clear.
 const oneofusSource = {
   async fetch(fetchMap) {
-    return _fetchSpec(Object.keys(fetchMap));
+    return _fetchSpec(Object.keys(fetchMap), '&distinct=true');
   },
 
-  // Like fetch but each statement includes an `id` field (the statement token).
-  // Used to resolve revokeAt tokens to timestamps.
+  // The full history, where each statement includes an `id` field (the statement token).
   async fetchWithIds(fetchMap) {
     return _fetchSpec(Object.keys(fetchMap), '&includeId=true');
   },
@@ -40,7 +41,14 @@ const oneofusSource = {
 function makeOneofusSource(exportUrl) {
   return {
     async fetch(fetchMap) {
-      return _fetchSpec(Object.keys(fetchMap), '', exportUrl);
+      return _fetchSpec(Object.keys(fetchMap), '&distinct=true', exportUrl);
+    },
+    // As above, and the key's home statement, if it has one.
+    async fetchWithHome(fetchMap) {
+      return _fetchSpec(Object.keys(fetchMap), '&distinct=true&home=true', exportUrl);
+    },
+    async fetchWithIds(fetchMap) {
+      return _fetchSpec(Object.keys(fetchMap), '&includeId=true', exportUrl);
     },
   };
 }

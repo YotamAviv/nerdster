@@ -39,12 +39,13 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * SHARED FILES (keep identical across nerdster, oneofus, hablotengo)
  * ─────────────────────────────────────────────────────────────────────────────
- * write2.js, verify_util.js
+ * write2.js, verify_util.js, home_statement.js
  */
 
 const admin = require('firebase-admin');
 const { verifyStatementSignature, statementToken, keyToken } = require('./verify_util');
-const { streamRef, statementPrefix } = require('./schema');
+const { homeProblem } = require('./home_statement');
+const { streamRef, statementPrefix, myExportUrl } = require('./schema');
 
 /**
  * Returns an HTTP request handler for the write2 endpoint.
@@ -75,6 +76,12 @@ function makeWrite2Handler(auth) {
     if (!stmtType || typeof stmtType !== 'string' ||
         (stmtType !== statementPrefix && !stmtType.startsWith(statementPrefix + '.'))) {
       res.status(400).json({ error: `invalid statement type: must be or start with '${statementPrefix}'` });
+      return;
+    }
+
+    const problem = homeProblem(statement, streamName, myExportUrl);
+    if (problem) {
+      res.status(400).json({ error: problem });
       return;
     }
 

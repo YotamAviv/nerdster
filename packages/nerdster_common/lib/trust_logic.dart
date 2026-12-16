@@ -152,6 +152,19 @@ TrustGraph reduceTrustGraph(
           continue;
         }
 
+        // Without this, two keys that replace each other would both be ignored.
+        if (equivalent2canonical.containsKey(issuer)) {
+          if (oldKey == resolveCanonical(issuer)) {
+            notifications.add(TrustNotification(
+              reason:
+                  "Replaced key ${issuer.value} claims to replace ${oldKey.value}, which replaced it",
+              rejectedStatement: s,
+              isConflict: true,
+            ));
+          }
+          continue;
+        }
+
         if (blocked.contains(oldKey)) {
           notifications.add(TrustNotification(
             reason: "Blocked key ${oldKey.value} is being replaced by ${issuer.value}",

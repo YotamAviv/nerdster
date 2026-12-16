@@ -20,7 +20,7 @@ void main() async {
   } catch (e) {
     if (!e.toString().contains('duplicate-app')) rethrow;
   }
-  channelFactory = ChannelFactory(FireChoice.prod);
+  channelFactory = ChannelFactory(FireChoice.prod, writesHome: true);
   channelFactory.register('nerdster.org', firestore: FirebaseFirestore.instance);
 
   runApp(WidgetRunner(scenario: _generateDemoData));

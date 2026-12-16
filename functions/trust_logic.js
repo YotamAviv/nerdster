@@ -184,8 +184,7 @@ async function reduceTrustGraph(pov, byIssuer, { pathRequirement, maxDegrees = k
 
     // --- STAGE 2a: REPLACES ---
     for (const issuerToken of currentLayer) {
-      let stmts = parsed.get(issuerToken) || [];
-      if (equivalent2canonical.has(issuerToken)) stmts = [];
+      const stmts = parsed.get(issuerToken) || [];
 
       const edgeStmts = stmts.filter(s => {
         if (s.verb === 'clear') return false;
@@ -206,6 +205,13 @@ async function reduceTrustGraph(pov, byIssuer, { pathRequirement, maxDegrees = k
 
         if (oldKey === pov) {
           notifications.push({ reason: 'Attempt to replace your key.', raw: s.raw, isConflict: true });
+          continue;
+        }
+        // Without this, two keys that replace each other would both be ignored.
+        if (equivalent2canonical.has(issuerToken)) {
+          if (oldKey === resolveCanonical(issuerToken)) {
+            notifications.push({ reason: `Replaced key ${issuerToken} claims to replace ${oldKey}, which replaced it`, raw: s.raw, isConflict: true });
+          }
           continue;
         }
         if (blocked.has(oldKey)) {

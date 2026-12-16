@@ -6,11 +6,13 @@ import 'package:http/http.dart' as http;
 import 'package:oneofus_common/direct_firestore_source.dart';
 import 'package:oneofus_common/direct_firestore_writer.dart';
 import 'package:oneofus_common/filtered_channel.dart';
+import 'package:oneofus_common/home_statement.dart';
 import 'package:oneofus_common/jsonish.dart';
 import 'package:oneofus_common/oou_verifier.dart';
 import 'package:oneofus_common/source_error.dart';
 import 'package:oneofus_common/statement.dart';
 import 'package:oneofus_common/statement_source.dart';
+import 'package:oneofus_common/trust_statement.dart';
 
 enum FireChoice { fake, emulator, prod }
 
@@ -74,6 +76,11 @@ class ChannelFactory {
   /// caller. See "Optimistic writes" above.
   final bool optimisticWrites;
 
+  /// True for what writes identity statements (the phone app, demo data): a key's first one is
+  /// preceded by a [HomeStatement] naming the server it's written to. The stream itself is the only
+  /// record of whether that's been done, so there's nothing local to get out of sync.
+  final bool writesHome;
+
   final Map<String, _Registration> _registrations = {};
 
   /// One root per unique (exportUrl, streamKey, excludeTypes, distinct) combination.
@@ -103,7 +110,7 @@ class ChannelFactory {
   Future<void> Function(Object, StackTrace)? onWriteError;
 
   ChannelFactory(this.fireChoice,
-      {this.skipVerify, this.onWriteError, this.optimisticWrites = true});
+      {this.skipVerify, this.onWriteError, this.optimisticWrites = true, this.writesHome = false});
 
   final Map<String, String> _redirects = {};
 
@@ -204,7 +211,10 @@ class ChannelFactory {
       final writer = testWriterOverride ??
           DirectFirestoreWriter<Statement>(reg.firestore!, streamId: streamKey);
       root = _CachedSource<Statement>(source, writer, () => onWriteError, () => siblings,
-          excludeTypes: excludeTypes, distinct: distinct, optimisticWrites: optimisticWrites);
+          excludeTypes: excludeTypes,
+          distinct: distinct,
+          optimisticWrites: optimisticWrites,
+          homeUrl: writesHome ? exportUrl : null);
     } else {
       final domain = reg?.domain ?? _domainOf(exportUrl);
       final source = _CloudFunctionsSource<Statement>(
@@ -216,16 +226,25 @@ class ChannelFactory {
         skipVerify: skipVerify,
         authHook: reg?.readAuthHook,
         excludeTypes: excludeTypes,
-        paramsOverride: {'omit': <String>[], 'distinct': distinct ? 'true' : 'false'},
+        paramsOverride: {
+          'omit': <String>[],
+          'distinct': distinct ? 'true' : 'false',
+          // Without it, the next statement's `previous` would be wrong where there's only a home statement.
+          if (writesHome) 'home': 'true',
+        },
       );
       final writer = testWriterOverride ??
           _CloudFunctionsWriter<Statement>(
             resolveUrl('https://write.$domain'),
             streamKey,
             authHook: reg?.writeAuthHook,
+            emulatorOnly: fireChoice == FireChoice.emulator,
           );
       root = _CachedSource<Statement>(source, writer, () => onWriteError, () => siblings,
-          excludeTypes: excludeTypes, distinct: distinct, optimisticWrites: optimisticWrites);
+          excludeTypes: excludeTypes,
+          distinct: distinct,
+          optimisticWrites: optimisticWrites,
+          homeUrl: writesHome ? exportUrl : null);
     }
     siblings.add(root);
     return root;
@@ -290,6 +309,9 @@ class _CachedSource<T extends Statement> implements StatementChannel<T> {
   final bool _distinct;
   final bool _optimisticWrites;
 
+  /// Set if a [HomeStatement] naming this URL must start each identity stream.
+  final String? _homeUrl;
+
   final Map<String, List<T>> _fullCache = {};
   final Map<String, (String, List<T>)> _partialCache = {};
   final Map<String, SourceError> _errorCache = {};
@@ -300,9 +322,11 @@ class _CachedSource<T extends Statement> implements StatementChannel<T> {
     this.optimisticConcurrencyFunc,
     bool distinct = true,
     bool optimisticWrites = true,
+    String? homeUrl,
   }) : _excludeTypes = excludeTypes,
        _distinct = distinct,
-       _optimisticWrites = optimisticWrites;
+       _optimisticWrites = optimisticWrites,
+       _homeUrl = homeUrl;
 
   @override
   List<SourceError> get errors => List.unmodifiable(_errorCache.values);
@@ -351,50 +375,72 @@ class _CachedSource<T extends Statement> implements StatementChannel<T> {
       try {
         assert(_fullCache.containsKey(issuerId),
             'Channel must already be current before push — do not add a fetch() call just to satisfy this; the caller should have fetched this channel as part of normal operation');
-        final ExpectedPrevious head = _fullCache[issuerId]!.isEmpty
-            ? const ExpectedPrevious(null)
-            : ExpectedPrevious(_fullCache[issuerId]!.first.token);
-
-        // Sign locally and inject into cache so the UI can update without waiting.
-        final Json jsonWithPrevious = Map.from(json);
-        if (head.token != null) jsonWithPrevious['previous'] = head.token!;
-        final Jsonish jsonish = await Jsonish.makeSign(jsonWithPrevious, signer);
-        final T statement = Statement.make(jsonish) as T;
-        _inject(statement);
-        if (_optimisticWrites) completer.complete(statement);
-
-        // Await the network write — the queue chain stays here until the write
-        // completes so that the next push reads the correct head from Firestore.
-        try {
-          await _writer.push(json, signer,
-              previous: head,
-              optimisticConcurrencyFailed: optimisticConcurrencyFailed ?? optimisticConcurrencyFunc);
-          if (!_optimisticWrites) completer.complete(statement);
-        } catch (e, stack) {
-          // Clear own state before calling the handler so clearCache() called
-          // from within the handler doesn't deadlock on these push queues.
-          _fullCache.clear();
-          _partialCache.clear();
-          _errorCache.clear();
-          _pushQueues.clear();
-          if (!_optimisticWrites && !completer.isCompleted) completer.completeError(e, stack);
-          final handler = _getOnWriteError();
-          if (handler != null) {
-            await handler(e, stack);
-          } else {
-            FlutterError.reportError(FlutterErrorDetails(
-              exception: e,
-              stack: stack,
-              library: 'oneofus_common',
-              context: ErrorDescription('background write failed with no onWriteError handler registered on ChannelFactory'),
-            ));
-          }
-        }
+        final Json? home = _homeBefore(json, issuerId);
+        if (home != null && !await _pushOne(home, signer, completer: completer, isHome: true)) return;
+        await _pushOne(json, signer,
+            completer: completer,
+            optimisticConcurrencyFailed: optimisticConcurrencyFailed ?? optimisticConcurrencyFunc);
       } catch (e, stack) {
         if (!completer.isCompleted) completer.completeError(e, stack);
       }
     });
     return completer.future;
+  }
+
+  /// The home statement to write before [json], or null.
+  Json? _homeBefore(Json json, String issuerId) {
+    if (_homeUrl == null || _fullCache[issuerId]!.isNotEmpty) return null;
+    if (json['statement'] != Statement.type<TrustStatement>()) return null;
+    // The server wants each statement to be later than the one before it.
+    final DateTime time = DateTime.parse(json['time']).subtract(const Duration(milliseconds: 1));
+    return HomeStatement.make(json['I'], _homeUrl, time: time.toUtc().toIso8601String());
+  }
+
+  /// Returns false if the write failed, which has then been reported. [completer] gets the
+  /// statement, unless it's the home statement, which the caller of [push] didn't ask for.
+  Future<bool> _pushOne(Json json, StatementSigner signer,
+      {required Completer<T> completer,
+      bool isHome = false,
+      VoidCallback? optimisticConcurrencyFailed}) async {
+    final List<T> history = _fullCache[getToken(json['I'])]!;
+    final ExpectedPrevious head = ExpectedPrevious(history.isEmpty ? null : history.first.token);
+
+    // Sign locally and inject into cache so the UI can update without waiting.
+    final Json jsonWithPrevious = Map.from(json);
+    if (head.token != null) jsonWithPrevious['previous'] = head.token!;
+    final Jsonish jsonish = await Jsonish.makeSign(jsonWithPrevious, signer);
+    final T statement = Statement.make(jsonish) as T;
+    _inject(statement);
+    if (_optimisticWrites && !isHome) completer.complete(statement);
+
+    // Await the network write — the queue chain stays here until the write
+    // completes so that the next push reads the correct head from Firestore.
+    try {
+      await _writer!.push(json, signer,
+          previous: head, optimisticConcurrencyFailed: optimisticConcurrencyFailed);
+      if (!_optimisticWrites && !isHome) completer.complete(statement);
+      return true;
+    } catch (e, stack) {
+      // Clear own state before calling the handler so clearCache() called
+      // from within the handler doesn't deadlock on these push queues.
+      _fullCache.clear();
+      _partialCache.clear();
+      _errorCache.clear();
+      _pushQueues.clear();
+      if (!completer.isCompleted) completer.completeError(e, stack);
+      final handler = _getOnWriteError();
+      if (handler != null) {
+        await handler(e, stack);
+      } else {
+        FlutterError.reportError(FlutterErrorDetails(
+          exception: e,
+          stack: stack,
+          library: 'oneofus_common',
+          context: ErrorDescription('background write failed with no onWriteError handler registered on ChannelFactory'),
+        ));
+      }
+      return false;
+    }
   }
 
   void _inject(T statement) {
@@ -567,6 +613,13 @@ class _CloudFunctionsSource<T extends Statement> implements StatementSource<T> {
     return Uri.parse(canonicalBaseUrl ?? baseUrl).replace(queryParameters: params).toString();
   }
 
+  /// A web app can stay in a browser's cache long after the servers know of newer statement types.
+  static bool _skipUnknown(Json json, String token) {
+    if (Statement.knows(json)) return false;
+    debugPrint('Skipping a statement by $token of unknown type ${json['statement']}');
+    return true;
+  }
+
   Future<List<T>> _parseStatements(String token, List<dynamic> statementsJson) async {
     final List<T> list = [];
     final bool skipCheck = skipVerify?.value ?? false;
@@ -583,6 +636,7 @@ class _CloudFunctionsSource<T extends Statement> implements StatementSource<T> {
         json['statement'] = statementType!;
       }
 
+      if (_skipUnknown(json, token)) continue;
       final String? serverToken = json['id'] as String?;
       if (serverToken != null) json.remove('id');
 
@@ -703,6 +757,7 @@ class _CloudFunctionsSource<T extends Statement> implements StatementSource<T> {
               json['statement'] = statementType!;
             }
 
+            if (_skipUnknown(json, token)) continue;
             final String? serverToken = json['id'];
             if (serverToken != null) json.remove('id');
 
@@ -744,7 +799,11 @@ class _CloudFunctionsWriter<T extends Statement> implements StatementWriter<T> {
   final Future<Map<String, dynamic>> Function()? authHook;
   final Map<String, Future<void>> _writeQueues = {};
 
-  _CloudFunctionsWriter(this.writeUrl, this.streamId, {this.authHook});
+  /// A server without a [ChannelFactory.registerRedirect] resolves to production, even in emulator
+  /// mode. That once put demo statements on the real karennet.net.
+  final bool emulatorOnly;
+
+  _CloudFunctionsWriter(this.writeUrl, this.streamId, {this.authHook, required this.emulatorOnly});
 
   @override
   Future<T> push(Json json, StatementSigner signer,
@@ -784,6 +843,9 @@ class _CloudFunctionsWriter<T extends Statement> implements StatementWriter<T> {
   }
 
   Future<void> _callCF(Jsonish jsonish) async {
+    if (emulatorOnly && !const ['localhost', '127.0.0.1', '10.0.2.2'].contains(Uri.parse(writeUrl).host)) {
+      throw StateError('In emulator mode, but $writeUrl is not an emulator: registerRedirect is missing');
+    }
     final response = await http.post(
       Uri.parse(writeUrl),
       headers: {'Content-Type': 'application/json'},

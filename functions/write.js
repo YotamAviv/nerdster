@@ -14,6 +14,8 @@
 
 const admin = require('firebase-admin');
 const { verifyStatementSignature, statementToken, keyToken } = require('./verify_util');
+const { homeProblem } = require('./home_statement');
+const { myExportUrl } = require('./schema');
 
 async function handleWrite(data) {
   const { statement, collection } = data ?? {};
@@ -21,6 +23,8 @@ async function handleWrite(data) {
   if (!statement || typeof statement !== 'object') throw new Error('missing statement');
   if (!collection || typeof collection !== 'string') throw new Error('missing collection');
   if (!verifyStatementSignature(statement)) throw new Error('invalid statement signature');
+  const problem = homeProblem(statement, collection, myExportUrl);
+  if (problem) throw new Error(problem);
 
   const iToken = await keyToken(statement['I']);
   const token = await statementToken(statement);

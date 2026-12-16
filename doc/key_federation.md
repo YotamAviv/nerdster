@@ -62,6 +62,28 @@ old `home: "export.one-of-us.net"` string format (none exist yet in the wild) wo
 be parsed as no endpoint and likewise default. Migration is both unnecessary and
 impossible: existing statements are signed by private keys we don't hold.
 
+### Each key signs where its home is
+
+The `endpoint` in a vouch is signed by whoever vouched, so anyone can name a server of their own with an old copy
+of someone's statements. So a key's first statement is its own, signed word on where its statements are:
+
+```json
+{
+  "statement": "net.one-of-us.home",
+  "time": "2026-12-16T20:00:00.000Z",
+  "I": <identity public key>,
+  "home": {"url": "https://export.one-of-us.net"},
+  "signature": "..."
+}
+```
+
+- Any app that publishes identity statements must write it before a key's first one. It's permanent.
+- A stream without one is from before this, and its home is `https://export.one-of-us.net`.
+- Servers refuse one that isn't first or names another server, and send it only when asked (`home=true`).
+- Hablo's cloud functions check it. The Nerdster doesn't yet.
+
+The reasoning is in Hablo's `doc/security_holes.md`, under S1.
+
 ### QR codes and invitation links carry the endpoint
 
 When a key owner displays their QR code or generates an invitation link, the payload

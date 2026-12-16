@@ -22,7 +22,7 @@ Within each layer, statements from all issuers in that layer are processed in th
 *   **Distance Authority**:
     *   Identity links (replacements) are always accepted to maintain the graph's integrity.
     *   Revocations are only honored if the issuer is at least as close to the root as the `Old` key's existing trust path.
-*   **Revocation**: Any `replace` statement revokes the `Old` key **since always** — all of its statements are ignored. `revokeAt` must be `"<since always>"`; any other value throws `UnimplementedError`.
+*   **Revocation**: Any `replace` statement revokes the `Old` key **since always** — all of its statements are ignored, including its own `replace` statements. So when two keys replace each other, the one reached first wins. See [trust_algorithm.md](trust_algorithm.md#a-conflict) for why. `revokeAt` must be `"<since always>"`; any other value throws `UnimplementedError`.
 
 #### Stage 3: Trusts (Lowest Priority)
 *   Discovers new nodes for the next layer ($dist + 1$).
@@ -42,6 +42,7 @@ The algorithm generates `TrustNotification` objects to explain why certain state
 | `Attempt to block trusted key by [Issuer]` | Conflict | Issuer tried to block someone already trusted at a shallower/equal level. |
 | `Attempt to trust blocked key by [Issuer]` | Conflict | Issuer tried to trust someone already blocked. |
 | `Key [Old] replaced by both [New1] and [New2]` | Conflict | Multiple keys claim to replace the same old key. |
+| `Replaced key [Issuer] claims to replace [New], which replaced it` | Conflict | Two keys replace each other. The one reached first wins; this is the other's claim. |
 | `Trusted key [Old] is being replaced by [Issuer] (Replacement constraint ignored due to distance)` | Info | A distant node tried to replace a closer node. The identity link is accepted but the revocation is ignored. |
 | `Trusted key [Old] is being replaced by [Issuer]` | Info | A key already in the graph is being replaced (Identity discovery). |
 | `Blocked key [Old] is being replaced by [Issuer]` | Info | A blocked key is being replaced; the identity link is accepted but the block remains. |

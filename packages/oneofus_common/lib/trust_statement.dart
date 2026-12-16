@@ -1,4 +1,5 @@
 import 'package:oneofus_common/clock.dart';
+import 'package:oneofus_common/home_statement.dart';
 import 'package:oneofus_common/jsonish.dart';
 export 'package:oneofus_common/jsonish.dart';
 import 'package:oneofus_common/keys.dart';
@@ -15,6 +16,7 @@ class TrustStatement extends Statement {
   static void clearCache() => _cache.clear();
 
   static void init() {
+    HomeStatement.init();
     Statement.registerFactory(
         'net.one-of-us', _TrustStatementFactory(), TrustStatement, kOneofusDomain);
   }

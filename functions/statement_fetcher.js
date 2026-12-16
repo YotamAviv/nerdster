@@ -7,12 +7,13 @@
 
 const admin = require('firebase-admin');
 const { order, getToken } = require('./jsonish_util');
+const { HOME_TYPE } = require('./home_statement');
 const { statementsRef, delegateStreamKey } = require('./schema');
 
 const verbs = [
   'trust', 'delegate', 'clear', 'rate', 'follow', 'censor',
   'relate', 'dontRelate', 'equate', 'dontEquate', 'replace', 'block',
-  'set',
+  'set', 'home',
 ];
 
 /**
@@ -86,7 +87,7 @@ async function resolveRevokeAtTime(revokeAtValue, collectionRef) {
  * or the bandwidth cost becomes prohibitive.
  */
 async function fetchStatements(token2revokeAt, params = {}, omit = [], db = null) {
-  const { checkPrevious, distinct, orderStatements = true, includeId, after, excludeTypes, limit } = params;
+  const { checkPrevious, distinct, orderStatements = true, includeId, after, excludeTypes, limit, home } = params;
 
   if (!token2revokeAt) throw new Error('Missing token2revokeAt');
   const token = Object.keys(token2revokeAt)[0];
@@ -136,6 +137,9 @@ async function fetchStatements(token2revokeAt, params = {}, omit = [], db = null
       throw new Error(`Notarization violation: Chain ends prematurely at ${prevToken}`);
     }
   }
+
+  // Apps from before home statements existed can't parse them, so they're only sent if asked for.
+  if (home !== 'true') statements = statements.filter(s => s.statement !== HOME_TYPE);
 
   // Omit keys
   if (omit && Array.isArray(omit)) {

@@ -122,6 +122,20 @@ The tricky part of this problem: treat keys independently in some ways and as an
   - Were we to employ 'citing' the offending statement, we could possibly trust more of that key's history.
   - This is not very important: It's easy enough for a user to restate everything worth restating that was stated using his old, replaced, compromised key. The important thing is to remain associated with it, to retain the identity it provided (like Nerdster follow statements).
 
+### A Conflict
+
+- **Two keys replace each other:** The key reached first wins: the closer one or, at the same distance, the last vouched for. The other is replaced, and its claim is reported as a conflict.
+
+  This follows from a replaced key's statements being ignored, its own `replace` included (decided December 2026).
+  We can't know who is lying, so we weighed what a bad actor gains, when someone vouches for both homer and homer2, and homer2 replaces homer:
+
+  - **Ignoring both** (what the Dart code did before, unintentionally) lets anyone holding homer always cut off homer2, along with everyone only homer2 vouches for, by claiming to replace it.
+  - **First reached wins** makes that claim useless if homer2 was vouched for last, which is the usual case. The cost: if homer was vouched for last, the claim makes homer win. But that order is up to the person vouching, not the bad actor, and homer2 could be the fake.
+
+  Either way, the solution is for the person vouching for both to clear the wrong one.
+
+- **A chain:** If homer3 replaces homer2, homer2's claim to have replaced homer is ignored as well, and homer3 must replace homer itself. The phone app takes care of that: it signs the old key's valid statements again using the new key.
+
 ## Universal Trust Algorithm Limitations
 
 No trust algorithm can be perfect. This is a variation of the **Byzantine Generals Problem**.

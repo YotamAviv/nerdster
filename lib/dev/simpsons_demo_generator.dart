@@ -27,7 +27,7 @@ void main() async {
   FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080);
   FirebaseFunctions.instance.useFunctionsEmulator('127.0.0.1', 5001);
 
-  channelFactory = ChannelFactory(resolvedFireChoice);
+  channelFactory = ChannelFactory(resolvedFireChoice, writesHome: true);
   channelFactory.register('nerdster.org', firestore: FirebaseFirestore.instance);
   if (resolvedFireChoice == FireChoice.emulator) {
     channelFactory.registerRedirect('https://export.nerdster.org', 'http://127.0.0.1:5001/nerdster/us-central1/export');
