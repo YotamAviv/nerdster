@@ -14,7 +14,8 @@ Run against the deployed site after a deploy:
 
 - Reads identity streams that start with a home statement; new Simpsons demo keys
 - Automated: `bin/run_all_tests.sh` passed (7/7, incl. Android integration)
-- Smoke test: Lisa's view on the home page loads. Signing in by phone: not done yet
+- Smoke test: passed, by Yotam with his own identity (signed in by phone app; content loaded,
+  About shows 1.1.31+1562)
 
 ## 1.1.31+1558 — 2026-12-03 — deployed to nerdster.org
 
