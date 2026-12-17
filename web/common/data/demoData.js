@@ -3,90 +3,90 @@ const demoData = {
   "lisa": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "dHp4QCiqtzf6YEuC227zP-eiLfa4zaVZU0lQUQz8Pgw"
+    "x": "M8SMP_rYJ7oigeaAjfRTqy9m4U08KTy_5JjZQOCYlLI"
   },
   "bart": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "INRaYrhtXBjhd57brmPPWGMSz5fS2r4S6uUktFP1X4w"
+    "x": "A4MBySJinfDHua78Jwr6eM9uXDVIBF6UyLn7EaHI9IQ"
   },
   "homer": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "f839C3A6bjt4SRiFJ9awL7AwEUesGy4yKttMV_X3qMg"
+    "x": "VIoh7C2NEfAW3s4Cey7sfxJ63GaD5t_WkDAeAT5cqsA"
   },
   "homer2": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "dzkvVVdEXX9Jt8MeqMnww_W-LM328FGPJfFsjqxU2B8"
+    "x": "mq_-PSl3HFNasEp_9O31dS00fJ7_ukvTmKvwqxMeD5A"
   },
   "marge": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "wiih8_E1aG5Ulk0e2YUzhw3jPyNWzSLUAd8pHMaxOdo"
+    "x": "a5N9jzYyJArx5-e_4G6faauTve0RcuUNXq7k7bG7klg"
   },
   "marge-karennet-token": {
-    "token": "a8ff3073470a81efce479082ce724261244d9fbc"
+    "token": "f5bd1e93e2649d19884053848e1d97b53613ff1d"
   },
   "maggie": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "_7ZrsKJWrtBWvav6Nl0RJ9oqgOGIkk3SSPkQ5inBNF4"
+    "x": "bzsKUNGxOFHLpPsomVsdet4ya1p50Pzp6FfrrwLHKm0"
   },
   "milhouse": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "3fNPVC2MMU0eeypocAzyeVYiIWgACKtsCSZmXTOKF1A"
+    "x": "d6ivvVkZ8mLVBKfNyzKe5USQY7iraoRe2PQ7iwepgi8"
   },
   "luann": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "SCryE9CuUvC3zWDFOtAlkohiYyaTs3ga0t1aDChOeeQ"
+    "x": "sVaLg2lYH9rsJTdAc8t5-UWtXu8kX-CTX4_3IEs-AdU"
   },
   "ralph": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "az8CaAZjqx7jcH-mWhEX8o5IBeVqy7jVUczBvfOu8ag"
+    "x": "Y9e6eiXdM5k7W1G8UY1oFG-KdICKMxMLRa1g8qyQzec"
   },
   "nelson": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "rBOduphRBEalHp_2ZtBLldCsgrrNvwqZGLgrMXaTFCg"
+    "x": "w_uNyEFZt5OMAEMdsLJZ0uL44ekh_kP6-FBMLqHYz3Y"
   },
   "lenny": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "d1rRr3TNmbaulENN8qAZnRgUG2QBWHkacmbrjjQHN-s"
+    "x": "KtBv_qGwExlsci8uqPyaYUpdEGxLstpDQlFkEtx36ww"
   },
   "carl": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "6bE9u7_QSszzqwTvZL6BjGXKwP9i2Bg36a9TeOJ67Qo"
+    "x": "7q15mq2JF1cHruCLwrU67-Tlgm4KTE1hJZVJUCHRQY4"
   },
   "burns": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "n9FkAZwOlU4_lWFbxhzZK-1HiG4RewXecOWPmcOwR78"
+    "x": "PevT3oS0KVGW_qizt7FTkC4m1FPRGPvLB4zsh6gLOyM"
   },
   "smithers": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "E8rFM40CZ_2hV75rOh5HvTzY8d931Qgay65mPBbU2AY"
+    "x": "Fhb1uTEcy514NLBwDjjQxZvBrIXpq6w0j0J-ThsVhX0"
   },
   "krusty": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "IlIsQQS3xREwvXiCbw1iQLEOYYH8NtGsu__TMkN2TKU"
+    "x": "6kdj9Ole4FSx35qLLgFGsjK6Y_7A194kkVsCuUKHWi0"
   },
   "sideshow": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "xls5jdXOBvmKsLkvq0RRouRf1v3xqypkxOKAJAb96H8"
+    "x": "qfZ6IqnwX0gJMob5jRFXbQCrHFa2Bs32_leNNWlbUt8"
   },
   "mel": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "mZzm8lqZrof--3rg4Puzygl0h7rQKcIxDE4y1k2mEXM"
+    "x": "E7UhOlqUxomK6rWK_W7rJz-wES_I1iMgo3nj8mTij9w"
   },
   "homer-replace-key": {
     "statement": "net.one-of-us",
@@ -94,12 +94,12 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "dzkvVVdEXX9Jt8MeqMnww_W-LM328FGPJfFsjqxU2B8"
+      "x": "mq_-PSl3HFNasEp_9O31dS00fJ7_ukvTmKvwqxMeD5A"
     },
     "replace": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "f839C3A6bjt4SRiFJ9awL7AwEUesGy4yKttMV_X3qMg"
+      "x": "VIoh7C2NEfAW3s4Cey7sfxJ63GaD5t_WkDAeAT5cqsA"
     },
     "with": {
       "revokeAt": "<since always>",
@@ -108,8 +108,8 @@ const demoData = {
       }
     },
     "comment": "lost phone",
-    "previous": "2d6e49abefeccbcee64cc64201ea833eb4a2ed4b",
-    "signature": "3e1911c8daf5e383fff4e28a7732cd697066ab05b241480c15bbd7885ffc927e300a29a8467c6a4b7ae5aa2accc4e8ed9a00590c31bb95b1c520b679fde1fb00"
+    "previous": "5b7606220879f6b9d5c772d0f65e4282e0b3fc4a",
+    "signature": "99c905388f7628b6e679b0e0ec72369e5110d04a582330de2c7d5365b1b79de6e7944371840467006f3e66cb502e4a12ca2d524deba376fd9d6f0ab306c87700"
   },
   "lisa-trust-mom": {
     "statement": "net.one-of-us",
@@ -117,12 +117,12 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "dHp4QCiqtzf6YEuC227zP-eiLfa4zaVZU0lQUQz8Pgw"
+      "x": "M8SMP_rYJ7oigeaAjfRTqy9m4U08KTy_5JjZQOCYlLI"
     },
     "trust": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "wiih8_E1aG5Ulk0e2YUzhw3jPyNWzSLUAd8pHMaxOdo"
+      "x": "a5N9jzYyJArx5-e_4G6faauTve0RcuUNXq7k7bG7klg"
     },
     "with": {
       "moniker": "Mom",
@@ -130,18 +130,18 @@ const demoData = {
         "url": "https://export.karennet.net"
       }
     },
-    "previous": "f827a3368ae6554cced58a5c074fefd1985dcc0a",
-    "signature": "6024fe647da8446334ea2d0d03c34c0ba1ac5d7b0205b866eeca9e5b736984f232764a96c865940de0024def8a8eba7204c42d7a6a13c49145fb26bbe6bade0a"
+    "previous": "249222650537710b23fa89afd05162a77a948464",
+    "signature": "3c520f887bbcfb53894f74c9ae610b12f8d27e1bb6d35a8471c2ae2f6287abd0d91e1feb8183a7bc98350e1583b932b27409b1215f40b507e31bb96de2acba0d"
   },
   "seymore": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "nFw68x1nZ2YEyjFhkFtYi06nh26XKyaAjuP1S0w3AYs"
+    "x": "XzkZu9a2C1v37vUNdWealUX8baw2N7YVj5XYQA__GFY"
   },
   "amanda": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "WVIpdamlKqhTpdXn-Am5KfIt0hDLdZ81Og_t2hDFOLw"
+    "x": "lCxSSgMQUXIkU_lJbNgVJK17k9lTKeSJ47DxGt5foXw"
   },
   "sideshow-trust-amanda": {
     "statement": "net.one-of-us",
@@ -149,12 +149,12 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "xls5jdXOBvmKsLkvq0RRouRf1v3xqypkxOKAJAb96H8"
+      "x": "qfZ6IqnwX0gJMob5jRFXbQCrHFa2Bs32_leNNWlbUt8"
     },
     "trust": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "WVIpdamlKqhTpdXn-Am5KfIt0hDLdZ81Og_t2hDFOLw"
+      "x": "lCxSSgMQUXIkU_lJbNgVJK17k9lTKeSJ47DxGt5foXw"
     },
     "with": {
       "moniker": "Amanda Hugginkiss",
@@ -162,8 +162,8 @@ const demoData = {
         "url": "https://export.one-of-us.net"
       }
     },
-    "previous": "4e0138156f770250aedc1b6cf001b80adf72dbbf",
-    "signature": "8ded794cc8b8e237af07d1c8e6084f8cb103b33113ca3865ffab3885f1a44acec254989f333fb55224036608d73019a7562f994410c08820c48e588e7ca23f05"
+    "previous": "9d6aa522b1a4b05532c4634bc5173fca781d3b13",
+    "signature": "66cfb40a0bad3f8f0088fc8ff0f88357bed96a7d82375f2b88bd817b8740cf8e406e41de161dffcdacde29e67ee71a7c29fca48ab9478f97efb027839ba79002"
   },
   "marge-block-sideshow": {
     "statement": "net.one-of-us",
@@ -171,36 +171,36 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "wiih8_E1aG5Ulk0e2YUzhw3jPyNWzSLUAd8pHMaxOdo"
+      "x": "a5N9jzYyJArx5-e_4G6faauTve0RcuUNXq7k7bG7klg"
     },
     "block": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "xls5jdXOBvmKsLkvq0RRouRf1v3xqypkxOKAJAb96H8"
+      "x": "qfZ6IqnwX0gJMob5jRFXbQCrHFa2Bs32_leNNWlbUt8"
     },
     "comment": "Naughty! You vouched for ficticious names to rack up likes",
-    "previous": "f2d3a5d67bb8ba51e2526061db6e4082f54fa7ac",
-    "signature": "4047988e5170ad73744faf4fecece654f31fd37fcafdf0dd0f8316e24a6868656f167278addaa4db9bdc1a05a31a21e884ea0e9b3d4d7fc6853f0363b5a9a009"
+    "previous": "72df446eae8a28fd5e2984504c0c4d49dbb2f29d",
+    "signature": "6f7d14a536fa90c8955d0ade58ef2168bcc41f46182f891b71d08588f8e414ea7b4279fb379e5233168b80edc5761b88c39c93ab40b97631d1563355f729890e"
   },
   "lisa-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "VSZ0ukZrsUT51w3ROl-6XrnKCnfG9WVRGZKoHoUQLvk"
+    "x": "3dStMYLsBd88E8sLaM2EAjoWOlXC07lFuMDu5tFwCgU"
   },
   "bart-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "1EwY-3HDnWhSWbBC8fd8sfb0Lhk51hYWO_qJRpQcaNA"
+    "x": "90EBOjBbiLVlvPK4iMXUokUMwwnlFvQyqrRmJ4WHILY"
   },
   "burns-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "GWfO9r3jwIbNQkyEHlvh75PE-iCY7sS9umzRtv58RJY"
+    "x": "XEJzLt8Z_h_llJ5Sx9cijez9Z9-JlBTs99fCSRh7r6s"
   },
   "homer-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "4ksT19c3dq58QIQyucickNaFVgq0cXgBA_7yWi4HbLU"
+    "x": "enYinhXtaQXfWlSBNtLmAMCN1ei1cULfimqbI4lEm64"
   },
   "homer-delegate": {
     "statement": "net.one-of-us",
@@ -208,43 +208,43 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "f839C3A6bjt4SRiFJ9awL7AwEUesGy4yKttMV_X3qMg"
+      "x": "VIoh7C2NEfAW3s4Cey7sfxJ63GaD5t_WkDAeAT5cqsA"
     },
     "delegate": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "4ksT19c3dq58QIQyucickNaFVgq0cXgBA_7yWi4HbLU"
+      "x": "enYinhXtaQXfWlSBNtLmAMCN1ei1cULfimqbI4lEm64"
     },
     "with": {
       "domain": "nerdster.org"
     },
-    "previous": "d69ca9bc6c7d3caf940f7d19c9adcfa56a22dcad",
-    "signature": "ca07eb753064aa837a284a8e99bf86358aae1139962f13d44d3e2fa6ec6316b8f0ff43386041ccb6b75c98870da1f1e17ab5a802ce90853d11510e02edb6a903"
+    "previous": "1f1580827099d29175245384829b5e96b53b033f",
+    "signature": "4b45c316b025f08022ae84d7d5a56b6c8907af71558582693d8a678384d83d2eae59f158ac4314a8d72812f80bd2915b06a42bc7fc38db39f2a571c1dd229605"
   },
   "homer2-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "EutaeatU0HBg5bRAAO3dxyFuF6Nd1fIZubWkM2jM78k"
+    "x": "bJ-z1JnCDQkvePaZzG6ye5NIx2Zq_XedDvQVb1Gu51U"
   },
   "milhouse-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "lfWMDY2iWPZVEII-7XEKtOC0bWxiMAbqH3yU95fRZOU"
+    "x": "LNuJl1Rq6hJc5OGCLFqIElXdZDhC1vdkIZRu1tJv7as"
   },
   "carl-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "366tKkBfUuBnLrk50GnbagSJyV_gYdwSgql1iz6eJdg"
+    "x": "-TBinhOwjLDxLRzy_98lUJM6qIlzbb5hCsclkyr6w2M"
   },
   "smithers-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "rEUe1aNkkfwhHeEVxB-jaoqz4luoC18zICZk8oUFsf0"
+    "x": "nW0Nx6TPkeEcFN8yIr0Fo_oTKuiiC2p9DhTrGh7Jwew"
   },
   "marge-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "jsAJ4bkhhywSmtwgepuLc1cRDou53w_JfE4j2hAt_WE"
+    "x": "ktITNmIeJVjdtP2W2Wub79ySvTYVIik_j1OHtjrjOjw"
   },
   "marge-delegate": {
     "statement": "net.one-of-us",
@@ -252,43 +252,43 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "wiih8_E1aG5Ulk0e2YUzhw3jPyNWzSLUAd8pHMaxOdo"
+      "x": "a5N9jzYyJArx5-e_4G6faauTve0RcuUNXq7k7bG7klg"
     },
     "delegate": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "jsAJ4bkhhywSmtwgepuLc1cRDou53w_JfE4j2hAt_WE"
+      "x": "ktITNmIeJVjdtP2W2Wub79ySvTYVIik_j1OHtjrjOjw"
     },
     "with": {
       "domain": "nerdster.org"
     },
-    "previous": "9fdeaa095e28bcc86341d3a2a5bb0ae1a79c71bb",
-    "signature": "9960e3af9e9d99f5871a2ad98c15e4eac5977ab1fffd1d4d8d9170be7bae0346964e5dd1106b79ad3c373cb181c4a270ee52e38189ea24ecf80bccc43d0b5b0d"
+    "previous": "1aca85c036d7238130571ea5ed5c26160f2ea2b8",
+    "signature": "87aa09f59cfa6ce4defa608de0266f0f10af7258ce56f95ccd3bef7fa44a9fbe091287127b755e13ede1eb3ff0117043ddf941bf50060719bc21c491d8e0600c"
   },
   "luann-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "2zS5hpVYTTQa-hDxWZakGfICrCosH7EARxK0mQ72U9w"
+    "x": "2oP16ae5hH_yKi8G7j4Hov_M1Bz2uk1ugHOskykxrXg"
   },
   "sideshow-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "Sn60JDegnslxNAKqS5s1XoTvsXAlKUaxEtGshM5OdI0"
+    "x": "hJo2RRRefNcVcCnZRPi8fZteDk0-juPnssM4tqPtZw8"
   },
   "mel-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "yOZ49TPqEmgpLQ36E0tzsyAmeB5M61QxL6lygC3y7oM"
+    "x": "Ps5mjBNrpM-udhNaC8UoXqPc49URPHCSn4WES-LPKq0"
   },
   "amanda-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "fLnxrEYi9Lwcf8AGZZd77uefnLWvpfETIEqQzN7kWHw"
+    "x": "aiClS0V50YXxbIUXAM7P2Qm6ShGC5X8HYF9Jn_fLkLQ"
   },
   "seymore-nerdster0": {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "FSUo5k0QqD0weBywpqvUW6E4sis_xdroSTplAMTxgX8"
+    "x": "kuRMxCCv1h2sP_vQ9X_QgN0c151KrWUe2EJXycQ76jU"
   },
   "sideshow-revoke-marge-delegate": {
     "statement": "net.one-of-us",
@@ -296,20 +296,20 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "xls5jdXOBvmKsLkvq0RRouRf1v3xqypkxOKAJAb96H8"
+      "x": "qfZ6IqnwX0gJMob5jRFXbQCrHFa2Bs32_leNNWlbUt8"
     },
     "delegate": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "jsAJ4bkhhywSmtwgepuLc1cRDou53w_JfE4j2hAt_WE"
+      "x": "ktITNmIeJVjdtP2W2Wub79ySvTYVIik_j1OHtjrjOjw"
     },
     "with": {
       "revokeAt": "<since always>",
       "domain": "nerdster.org"
     },
     "comment": "Karen..",
-    "previous": "7e4efca6f53b23713fec400aded084fdb6175bc2",
-    "signature": "56870b3195608f034240bf2b00f1757028444f64e88b94e46c877bb1b5fa12c1d09a3cc0a51b8d6e05003ce652e7fc50824736416e2bab64010367d45a999809"
+    "previous": "4d7ca01b81a4eb2d3f697649934429ae5ec4cf48",
+    "signature": "b254bb123d366af2e4e7e82387930cfaee41338966ed9aaab3c177d05f7150b479b1a09ef23550714ca9544dcef4fd05cd2c24adf8b758b46d5f0a8f30403506"
   },
   "marge-censor-superbad": {
     "statement": "org.nerdster",
@@ -317,14 +317,14 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "jsAJ4bkhhywSmtwgepuLc1cRDou53w_JfE4j2hAt_WE"
+      "x": "ktITNmIeJVjdtP2W2Wub79ySvTYVIik_j1OHtjrjOjw"
     },
     "rate": "753c10b1268819483504a4ed1a891480ef3a259b",
     "with": {
       "censor": true
     },
-    "previous": "a6c236fc7d8323322b930b03e720352830d671aa",
-    "signature": "b855dc805b49222cc8a8c0b91f52682f6820cb24d5060954a0061c8533cbfad06c93deb7a53d71059685a930b8f128f85e96a72913221a9eccbb7428d767cf09"
+    "previous": "491ba72722607b193aa13ed9552726cacd1f09c8",
+    "signature": "8d004931329e12c6226d9ed0df1ddd8a6c37ca549635bb0f8e8ca5acb3f280cd08df94a27ca1b5f76ccb8e93109fe5e391006492afcfe4a2f0e435a22242da03"
   },
   "marge-banana-rate": {
     "statement": "org.nerdster",
@@ -332,7 +332,7 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "jsAJ4bkhhywSmtwgepuLc1cRDou53w_JfE4j2hAt_WE"
+      "x": "ktITNmIeJVjdtP2W2Wub79ySvTYVIik_j1OHtjrjOjw"
     },
     "rate": {
       "contentType": "recipe",
@@ -343,8 +343,8 @@ const demoData = {
       "recommend": true
     },
     "comment": "#wholesome #nutritious and #delicious",
-    "previous": "87883380eb241cc408e429ec2295ab27572dfaaa",
-    "signature": "00b1b188603e0573dc94d437ec64fcaef469dc8b0688ff9c492acf23439e8d8646269f66df40a0e32f982de0b4d34095bc2b0ca21bb69e42cb107d363e3c5607"
+    "previous": "35ab62b7682761f65eb454258e4c3a4be995162e",
+    "signature": "6f3384df578d3cb6452f13e65f191908dd81e34b2aa2ccf14be01a5a318978bcaa99fbfe4d1ce4e5747bb70a189b830e1fd12f3f855b580dc1271e8b41cb4601"
   },
   "bart-diss-banana": {
     "statement": "org.nerdster.dis",
@@ -352,14 +352,14 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "1EwY-3HDnWhSWbBC8fd8sfb0Lhk51hYWO_qJRpQcaNA"
+      "x": "90EBOjBbiLVlvPK4iMXUokUMwwnlFvQyqrRmJ4WHILY"
     },
     "rate": "b7b8ef432f68c8de13955c355612757c0d605710",
     "with": {
       "dismiss": "forever"
     },
-    "previous": "d4076803005ee0070a4d60512582446fe7b4f91b",
-    "signature": "15cbcf09243da27da886d6bdbad0393e3a08abd9bd67be0d394998565d5835c155c33e6835a2b532c37f0730b06bb58231b47d3becb8567d294526de00756b09"
+    "previous": "228a4740e0417ed2686ab304f47cc94ad019fcf1",
+    "signature": "cf4c4c77593d24acc25c3c7693482e15fb1f4415af8500c3545cb308afc6ab1f746e0875ee3f34149c7e9cf21e5c5a56936ac8268f54e0cb78f187f9484ca20c"
   },
   "bart-follow-milhouse-social": {
     "statement": "org.nerdster",
@@ -367,15 +367,15 @@ const demoData = {
     "I": {
       "crv": "Ed25519",
       "kty": "OKP",
-      "x": "1EwY-3HDnWhSWbBC8fd8sfb0Lhk51hYWO_qJRpQcaNA"
+      "x": "90EBOjBbiLVlvPK4iMXUokUMwwnlFvQyqrRmJ4WHILY"
     },
-    "follow": "bed23e99868b890f7de1da70ac4237561f0a4270",
+    "follow": "103ed69863f0e960f730f53383a94606b776fa5a",
     "with": {
       "contexts": {
         "social": 1
       }
     },
-    "previous": "03c2710da942f63d3bd2e1f6bc8bc4728dd9220c",
-    "signature": "5fa7e6debaef71345571cae15099283ea4f297457cdf3889f04a2571f012f2e5c4e109d8c355b374b398ca17bc1b9b32c16fee0e87b69def89304d648e02250e"
+    "previous": "018f8d7b51a62a2779275925277346bd9033e80b",
+    "signature": "5f7ebaed3a674b92630bdc990a682c58e5c0ea71a8cb666dd53dacffadf6f0e945826e0aee9d83c1fbd3e0401e2d7c98492cbfbfc77dc47997f902d5de27ff01"
   }
 };
