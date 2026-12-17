@@ -21,6 +21,7 @@ EOF
 
 echo ""
 echo "=== Building Flutter web app (base href /app/) ==="
+rm -rf build/web  # flutter build leaves the last build there, and it would end up in app/app
 flutter build web --base-href /app/
 
 echo ""
