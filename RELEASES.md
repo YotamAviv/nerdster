@@ -10,6 +10,12 @@ Run against the deployed site after a deploy:
 - Sign in by scanning the QR with the ONE-OF-US phone app
 - Content loads
 
+## 1.1.31+1565 — 2026-12-16 — deployed to nerdster.org
+
+- Home page: the link to Marge's statements shows her home statement
+- Automated: `bin/run_all_tests.sh` passed (7/7, incl. Android integration), on a copy of production's data
+- Smoke test: not recorded
+
 ## 1.1.31+1562 — 2026-12-16 — deployed to nerdster.org
 
 - Reads identity streams that start with a home statement; new Simpsons demo keys

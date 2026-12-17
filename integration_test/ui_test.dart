@@ -22,7 +22,7 @@ void main() {
   const lisaIdentity = {
     "crv": "Ed25519",
     "kty": "OKP",
-    "x": "aYPcagxNBn2ajVo6BmcHBAkFQxCckYJgVlCt7vYfI_0"
+    "x": "M8SMP_rYJ7oigeaAjfRTqy9m4U08KTy_5JjZQOCYlLI"
   };
 
   setUpAll(() async {
