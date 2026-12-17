@@ -84,6 +84,12 @@ of someone's statements. So a key's first statement is its own, signed word on w
 
 The reasoning is in Hablo's `doc/security_holes.md`, under S1.
 
+**DEFERRED: send it by default.** Anyone who opens a plain `?spec=<key token>` link, for a demo or out of curiosity,
+should see that this is built for federation and security. Phone apps before 2.0.51, and web apps from before
+2026-12-16 still cached in browsers, can't read a home statement, so wait until those are gone. Then have the servers
+send it unless told not to. Until then, links meant for people to open can add `&home=true`; the ones that the apps
+build (the Nerdster's key details, the phone app's) don't yet.
+
 ### QR codes and invitation links carry the endpoint
 
 When a key owner displays their QR code or generates an invitation link, the payload

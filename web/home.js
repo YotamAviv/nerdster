@@ -96,7 +96,7 @@
         const base = IframeHelper.isDev()
           ? 'http://127.0.0.1:5004/karennet/us-central1/export'
           : 'https://export.karennet.net/';
-        document.getElementById('marge-karennet-statements').href = `${base}?spec=%22${t}%22`;
+        document.getElementById('marge-karennet-statements').href = `${base}?spec=%22${t}%22&home=true`;
       }
 
       VerifyHelper.setupListeners([
