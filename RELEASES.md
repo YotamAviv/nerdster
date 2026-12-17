@@ -10,6 +10,12 @@ Run against the deployed site after a deploy:
 - Sign in by scanning the QR with the ONE-OF-US phone app
 - Content loads
 
+## 1.1.31+1562 — 2026-12-16 — deployed to nerdster.org
+
+- Reads identity streams that start with a home statement; new Simpsons demo keys
+- Automated: `bin/run_all_tests.sh` passed (7/7, incl. Android integration)
+- Smoke test: Lisa's view on the home page loads. Signing in by phone: not done yet
+
 ## 1.1.31+1558 — 2026-12-03 — deployed to nerdster.org
 
 - Toolchain: Flutter 3.50.1
